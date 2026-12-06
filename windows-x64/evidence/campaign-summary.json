@@ -1,0 +1,26 @@
+{
+  "physical_campaign_totals": {
+    "Garnet42": {
+      "jobs": 42,
+      "shots": 33600
+    },
+    "Emerald32": {
+      "jobs": 32,
+      "shots": 25600
+    },
+    "Emerald50": {
+      "jobs": 50,
+      "shots": 60000
+    },
+    "Sirius30": {
+      "jobs": 30,
+      "shots": 18000
+    }
+  },
+  "garnet_learning": {
+    "learning_jobs": 18,
+    "learning_shots": 14400,
+    "retained_updates": 3,
+    "accepted_physical_branch_updates": 1
+  }
+}
