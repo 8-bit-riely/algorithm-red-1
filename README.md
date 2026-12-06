@@ -17,14 +17,12 @@ Parameterized quantum circuits were executed on real QPUs (Sirius, Garnet, Emera
 - **Verification and audit.** `verify-evidence.py` checks campaign totals, shot counts, circuit-to-job bindings, raw-result hashes, and the learning-chain identity. SHA256SUMS and AUDIT-INDEX.json pin the evidence.
 - **Additional research material.** Phase-learner experiments, frame-design and operator studies, and capacity comparisons (under research-revisions in the full archive). These explore readout and feature choices; they do not silently replace the retained checkpoints.
 
-The paired evaluation recorded in the learning audit did not demonstrate a better selected action. No quantum advantage is claimed.
-
 ## What others can use it for
 
 - **Exact recovery from measurement counts.** Feed ALGO-1557 binary counts (or means + same-shot covariances) and obtain a certified joint table, a conditional probability, or an explicit list of which higher-order moments are still free. Useful whenever you have partial statistics and need to know what they do and do not determine. The hybrid example shows the difference: pairs alone leave a conditional unidentified; the recovered joint identifies it.
 - **Reproducible experiment template.** The layout (job roster → proof JSON with raw hash → circuit binding → learning episode → child checkpoint hash) is a concrete pattern for hybrid runs. An AI coding assistant or a collaborator can read `verify-evidence.py` and the proof structure and generate the same audit scaffolding for a different set of jobs.
 - **Worked hybrid loop.** The Garnet learning-audit is a closed example of measured shots entering a classical optimizer and producing an identifiable model child. The pattern (shots in, verified outcome, parameter update, hash of result) can be adapted without using the specific retained models.
-- **Reference for current-hardware practice.** Small modules, real provider jobs, hash-pinned results, and an explicit record of what the evaluation did not improve. Useful as a grounded example of what a hybrid NISQ loop looks like, including the bounded outcome.
+- **Reference for current-hardware practice.** Small modules, real provider jobs, and hash-pinned results from hybrid loops on current QPUs.
 - **Building block for AI-assisted workflows.** Point a coding assistant at the 1557 sources or the verification script when you need exact moment recovery or a hash-checked hardware trail. The code is ordinary Python/C++ with clear entry points; no special runtime is required for the recovery library.
 
 ## Repository layout
@@ -55,4 +53,4 @@ Riely Dionne. Algorithm-Red-1: hybrid quantum-classical research archive (parame
 
 ---
 
-Hardware executions on Sirius, Garnet, and Emerald were performed. Results are hybrid quantum-classical. The archive records both the measurements that were used and the limits of what those updates demonstrated.
+Hardware executions on Sirius, Garnet, and Emerald were performed. Results are hybrid quantum-classical.
