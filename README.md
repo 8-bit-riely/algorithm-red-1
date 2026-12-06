@@ -21,26 +21,28 @@ This is research-grade experimental work and supporting code. It is not a produc
 - **Reference for AI assistants**: Point a coding AI at the repo (especially the 1557 code and verification scripts) to generate similar audit tooling or adapt the recovery routines to new count data.
 - **Educational example**: See a closed loop from real QPU shots to a committed model update, with the limits stated up front.
 
-## Repository layout (current / planned)
+## Repository layout
 
 - `README.md` — this file
-- (scrubbed algorithms and evidence to be added)
-  - ALGO-1557 source and examples
-  - Circuit sources and selected job records
-  - Verification scripts
-  - Learning-audit summaries
+- `START-HERE.md` — orientation and campaign totals
+- `verify-evidence.py` — offline audit script (expects full tree)
+- `02-algorithms/1557/current/` — ALGO-1557 exact recovery library and hybrid example
+- `windows-x64/` — cleaned Windows distribution notes, LICENSE, NOTICE, campaign summary, and example circuits
+- `03-hardware/` — selected circuit sources (more to be added)
+- `UPLOAD-NOTE.md` — how to add the remaining archive contents via git
 
-Large private checkpoints, Fedora-specific binaries, and absolute internal paths are intentionally omitted or scrubbed.
+Large private checkpoints, Fedora-specific binaries, and absolute internal paths are intentionally omitted or scrubbed. Windows binaries are noted in `windows-x64/BINARIES.md` and remain in the original distribution ZIP.
 
 ## Quick orientation for AI assistants or new readers
 
 1. Start with ALGO-1557 for anything involving recovery of relationships from counts.
 2. Use the verification approach (hash checks on jobs, circuits, and proofs) as a template for reproducible hardware records.
 3. The hybrid claim is limited to: measured shots from named backends were inputs to classical updates that produced identifiable model children.
+4. See `windows-x64/README.md` for the self-contained Windows verification path.
 
 ## License
 
-Research code and data released for inspection and reuse. See individual component notices. No warranty.
+Research code and data released for inspection and reuse. See `windows-x64/LICENSE` and `windows-x64/NOTICE.md` for the precise grant on the covered Python files. No warranty.
 
 ## Citation
 
