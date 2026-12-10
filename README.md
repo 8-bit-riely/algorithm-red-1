@@ -2,9 +2,7 @@
 
 **Algorithm Red 1 is Riely Dionne’s quantum research release.** See [Research evidence](docs/RESEARCH-EVIDENCE.md) for the measured Sirius, Emerald, and Garnet results and the retained learning lineage.
 
-Hybrid quantum-classical research archive by Riely Dionne.
-
-Parameterized quantum circuits were executed on real QPUs (Sirius, Garnet, Emerald). Measured shot counts from those jobs were used by classical code—exact moment recovery, scoring, and learners—to produce documented model updates and committed checkpoints. The repository contains the circuit sources, the exact recovery library, hash-pinned job and proof records, and the learning-audit trail that binds physical measurements to model children.
+Parameterized circuits ran on Sirius, Garnet, and Emerald. On Sirius, C03 reached the target in 2,512/6,000 shots against 1,928/6,000 for B0 in the matched control. On Emerald, cutting the submitted bit-6 pathway reduced the target-high fraction from 236/258 to 22/233 with bit 6 high and the other controls low. In the hybrid learner, the retained Sirius42 child became Garnet42’s parent. The Garnet feedback chain ends at B105.
 
 ## What is in the archive
 
@@ -14,16 +12,16 @@ Parameterized quantum circuits were executed on real QPUs (Sirius, Garnet, Emera
   - Sirius30 (backend recorded as QPU-SIRIUS-24PQ): 30 jobs, 18,000 shots — circuit comparison and device-response work.
   - Garnet42: 42 jobs, 33,600 shots — diagnostics plus the physical-feedback learning episodes.
   - Emerald32 + Emerald50: 82 jobs, 85,600 shots — joint-measurement campaigns and named-input bridge material.
-  - Circuit sources (OpenQASM 3 / QPY), job rosters, raw-result hashes, and per-job proof files.
-- **Hybrid learning trail (Garnet).** 18 physical jobs supplied 14,400 measured shots across three episodes. Branch measurements from ALGO-1287 and ALGO-1636 fed a classical optimizer; verified task outcomes produced three committed children. A physical sensitivity check authorized one branch-angle update; later episodes held those angles while the core updated. The final child hash matches the retained B105 checkpoint. This was hybrid (quantum hardware supplied measurements; classical code performed the updates), not full-QPU optimization of every parameter.
-- **Verification and audit.** `verify-evidence.py` checks campaign totals, shot counts, circuit-to-job bindings, raw-result hashes, and the learning-chain identity. SHA256SUMS and AUDIT-INDEX.json pin the evidence.
+  - The public supplement includes every original result wrapper, 108 exact OpenQASM sources and 154 proof projections. The broader local audit covers at least 275 physical jobs and 229,060 shots including these four campaigns. Aer simulation is accounted for separately.
+- **Hybrid learning trail (Garnet).** 18 physical jobs supplied 14,400 measured shots across three episodes. Branch measurements from ALGO-1287 and ALGO-1636 fed a classical optimizer; verified task outcomes produced three committed children. A physical sensitivity check authorized one branch-angle update; later episodes held those angles while the core updated. The final child hash matches the retained B105 checkpoint. Quantum hardware supplied the measurements and classical code performed the updates.
+- **Verification and audit.** Run `python3 -I -S -B verify-evidence.py` from this checkout with the two bundled ZIPs. The command checks both archives and recomputes every histogram from the original result wrappers.
 - **Additional research material.** Phase-learner experiments, frame-design and operator studies, and capacity comparisons (under research-revisions in the full archive). These explore readout and feature choices; they do not silently replace the retained checkpoints.
 
 ## What others can use it for
 
 - **Exact recovery from measurement counts.** Feed ALGO-1557 binary counts (or means + same-shot covariances) and obtain a certified joint table, a conditional probability, or an explicit list of which higher-order moments are still free. Useful whenever you have partial statistics and need to know what they do and do not determine. The hybrid example shows the difference: pairs alone leave a conditional unidentified; the recovered joint identifies it.
-- **Reproducible experiment template.** The layout (job roster → proof JSON with raw hash → circuit binding → learning episode → child checkpoint hash) is a concrete pattern for hybrid runs. An AI coding assistant or a collaborator can read `verify-evidence.py` and the proof structure and generate the same audit scaffolding for a different set of jobs.
-- **Worked hybrid loop.** The Garnet learning-audit is a closed example of measured shots entering a classical optimizer and producing an identifiable model child. The pattern (shots in, verified outcome, parameter update, hash of result) can be adapted without using the specific retained models.
+- **Reproducible analysis.** Follow the archived result hash, circuit binding, measured features, and checkpoint commitments through the [public evidence files](docs/RESEARCH-EVIDENCE.md#audit-files-and-execution).
+- **Garnet measured case.** Recompute decoded measurements, feature means and covariance, and the update/hold gate from recorded loss inputs. Follow the recorded checkpoint commitments. Generating B105 also requires the private starting state and native replay inputs.
 - **Reference for current-hardware practice.** Small modules, real provider jobs, and hash-pinned results from hybrid loops on current QPUs.
 - **Building block for AI-assisted workflows.** Point a coding assistant at the 1557 sources or the verification script when you need exact moment recovery or a hash-checked hardware trail. The code is ordinary Python/C++ with clear entry points; no special runtime is required for the recovery library.
 
@@ -31,19 +29,23 @@ Parameterized quantum circuits were executed on real QPUs (Sirius, Garnet, Emera
 
 - `README.md` — this file
 - `START-HERE.md` — orientation and how to trace hardware into a model
-- `verify-evidence.py` — offline audit (expects the full evidence tree)
-- `02-algorithms/1557/current/` — ALGO-1557 library, hybrid example, and tests
+- `verify-evidence.py` — runs the public audit by default and also supports the authorized full owner tree
+- [Original result bodies, circuits, and proof projections](Algorithm-Red-1-Audit-Evidence.zip)
+- [Measured shot words, histograms, lineage links, and ALGO-1557 tests](Algorithm-Red-1-Measured-Evidence-6455.zip)
+- `02-algorithms/1557/current/` — public ALGO-1557 library and hybrid example
 - `windows-x64/` — cleaned Windows distribution notes, LICENSE, NOTICE, campaign summary, example circuits
-- `03-hardware/` — selected circuit sources (additional job records and proofs can be added)
-- `UPLOAD-NOTE.md` — notes on completing the tree
+- `03-hardware/` — source example for Sirius30
+- `UPLOAD-NOTE.md` — publication scope
 
 Large private checkpoints, Fedora-specific binaries, and absolute internal paths are omitted or scrubbed. Windows executables remain in the original distribution ZIP (see `windows-x64/BINARIES.md`).
 
-## Quick start
+## Running the audit
 
-1. For moment recovery: `cd 02-algorithms/1557/current && python3 hybrid_example.py`
-2. For the Windows verification path and licensing boundary: see `windows-x64/README.md`
-3. For the full hardware-to-checkpoint trail: the learning-audit and proof files (once the remaining archive contents are added) plus `verify-evidence.py`
+```sh
+python3 -I -S -B verify-evidence.py
+```
+
+The public path was tested with CPython 3.14.10 and the standard library only. It includes an ideal ALGO-1557 example, a measured Emerald32 projection and five tests. The [research evidence](docs/RESEARCH-EVIDENCE.md#independent-audit-questions) records the public replay scope, provider authentication, full checkpoint reproduction and licensing boundaries.
 
 ## License
 

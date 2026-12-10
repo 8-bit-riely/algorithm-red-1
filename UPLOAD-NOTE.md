@@ -1,22 +1,5 @@
-# Remaining contents
+# Publication scope
 
-The full research archive contains approximately 1,069 files (circuits, job records, proofs, learning audits, measured-data research, and supporting sources).
+The public [audit supplement](Algorithm-Red-1-Audit-Evidence.zip) is an allowlisted evidence package, with the original result bodies and selected circuit exports alongside clearly labeled projections of internal proof and learning receipts. It works with the unchanged [measured evidence ZIP](Algorithm-Red-1-Measured-Evidence-6455.zip) and the root verifier.
 
-Core pieces already placed in this repository:
-- Top-level README, START-HERE, and verify-evidence.py
-- ALGO-1557 current source (core, hybrid example, package init)
-- Example circuit from Sirius30
-
-The remaining hardware job records, full circuit sets, learning-audit JSONs, q128 profile files, and research revisions are best added with a normal `git push` from a local clone. Large data files (covariance records, full shot CSVs, etc.) are under GitHub's file-size limits but are more practical to push in bulk.
-
-To complete the tree locally:
-
-```sh
-git clone https://github.com/8-bit-riely/algorithm-red-1.git
-# copy the remaining scrubbed folders into the clone
-git add .
-git commit -m "Add remaining hardware records and algorithm sources"
-git push
-```
-
-The verification script expects the full layout described in START-HERE.md once the remaining files are present.
+Keep the private owner archive, unredacted job and outcome records, provider identifiers, native checkpoint and optimizer state, and authorization material outside the public tree. The transfer and learning/evaluation circuit slots still held for review are listed in [the research evidence](docs/RESEARCH-EVIDENCE.md#independent-audit-questions). Any additional release needs its own file inventory and review of disclosure and existing terms. The scoped [license](windows-x64/LICENSE) and [notice](windows-x64/NOTICE.md) retain their original wording.
