@@ -16,11 +16,13 @@ A retained Sirius42 checkpoint is the starting checkpoint for Garnet42. Within G
 
 ## Audit scope and evidence
 
+**[Download the measured evidence and replay verifier](../Algorithm-Red-1-Measured-Evidence-6455.zip).** This bundle contains all 137,200 measured shot words from the 154 release jobs, expected count tables, per-job hash commitments, and the recorded Garnet42-to-B105 checkpoint links. Extract it and run `python3 verify.py` to rebuild and check every count table. The bundled ALGO-1557 example and its five tests passed in an isolated CPython 3.14.10 run with no third-party packages.
+
 **Red 1 release audit (retained records).** For all 154 jobs and 137,200 shots across the four release campaigns, the local review matched job IDs, checked the saved source and result hashes, and rebuilt the count tables from the retained shot strings. The learning review compared the three recorded updates with the retained checkpoints.
 
 **Broader research inventory.** A separate reconciliation of records across nine sessions identified at least 275 distinct physical jobs and 229,060 shots, including the 154 release jobs. The additional 121 jobs were counted in the inventory; the shot-by-shot reconstruction described above covers the release subset. The inventory also counted 152,555,520 Aer simulator samples separately. The target-phase sweep was an ideal circuit replay, separate from the measured pathway tests.
 
-The public tree includes a [campaign summary](../windows-x64/evidence/campaign-summary.json) and [a Sirius source example](../03-hardware/Sirius30/circuits/S01.qasm3). The full [offline verifier](../verify-evidence.py) requires the separately retained owner archive. The measurements, audit of retained records, and a new provider run are different steps. Raw shots, provider job IDs, and checkpoints are not included here.
+The public tree includes a [campaign summary](../windows-x64/evidence/campaign-summary.json) and [a Sirius source example](../03-hardware/Sirius30/circuits/S01.qasm3). The full [offline verifier](../verify-evidence.py) requires the separately retained owner archive. The measurements, audit of retained records, and a new provider run are different steps. Original provider wrappers, provider job IDs, and checkpoint files remain in the separate owner archive.
 
 ## Independent audit: seven review questions
 
