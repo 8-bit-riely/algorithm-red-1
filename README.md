@@ -1,5 +1,7 @@
 # Algorithm-Red-1
 
+**Algorithm Red 1 is Riely Dionne’s quantum research release.** See [Research evidence](docs/RESEARCH-EVIDENCE.md) for the measured Sirius, Emerald, and Garnet results and the retained learning lineage.
+
 Hybrid quantum-classical research archive by Riely Dionne.
 
 Parameterized quantum circuits were executed on real QPUs (Sirius, Garnet, Emerald). Measured shot counts from those jobs were used by classical code—exact moment recovery, scoring, and learners—to produce documented model updates and committed checkpoints. The repository contains the circuit sources, the exact recovery library, hash-pinned job and proof records, and the learning-audit trail that binds physical measurements to model children.
